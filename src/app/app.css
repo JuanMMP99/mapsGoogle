@@ -1,7 +1,0 @@
-.cdk-overlay-container {
-  z-index: 2000 !important;
-}
-
-.ant-modal {
-  z-index: 2001 !important;
-}

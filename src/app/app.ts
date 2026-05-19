@@ -6,12 +6,24 @@ import { DecimalPipe } from '@angular/common';
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [GoogleMap, MapAdvancedMarker, NzButtonModule, DecimalPipe],
+  imports: [
+    GoogleMap,
+    MapAdvancedMarker,
+    NzButtonModule,
+    DecimalPipe
+  ],
   templateUrl: './app.html',
+  styleUrl: './app.css',
 })
 export class App {
-  center: google.maps.LatLngLiteral = { lat: 17.0669, lng: -96.7203 };
+
+  center: google.maps.LatLngLiteral = {
+    lat: 17.0669,
+    lng: -96.7203
+  };
+
   zoom = 13;
+
   markerPosition: google.maps.LatLngLiteral | null = null;
   coordsSeleccionadas: google.maps.LatLngLiteral | null = null;
 
@@ -25,12 +37,11 @@ export class App {
 
   guardar(): void {
     console.log('Coordenadas guardadas:', this.coordsSeleccionadas);
-    // aquí irá el http.post() cuando tengas el backend
-    this.coordsSeleccionadas = null;
   }
 
   cancelar(): void {
     this.markerPosition = null;
     this.coordsSeleccionadas = null;
   }
+
 }
